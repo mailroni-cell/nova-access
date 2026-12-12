@@ -43,7 +43,7 @@
 # Updated S-156 2026-10-29 (Claude Opus 5.5, thread "קרא md המשך"): "טופל" button per crash log, like the phone (crashes.json "handled").
 # Start: double-click C:\Projects\Streamer\NOVA-Admin.cmd (also makes a desktop shortcut "NOVA Admin").
 # ─────────────────────────────────────────────────────────────────────────────
-$PcVersion = 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
+$PcVersion = 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
 $ErrorActionPreference = 'Stop'
 $root      = 'C:\Projects\Streamer\access'
 $keyFile   = Join-Path $root 'github.key'
@@ -356,6 +356,9 @@ if (-not ($script:crash.PSObject.Properties.Name -contains 'handled')) { $script
 $script:crash.handled = @($script:crash.handled | Where-Object { $_ })
 Save-Crash   # S-480: crash_report.txt (readable full log) is written at every start, not only after a NEW log arrives
 function Crash-Unread { return @($script:crash.logs | Where-Object { [int64]$_.t -gt [int64]$script:crash.read }).Count }
+# S-543: a real crash or freeze; sync, hitch, BACK timing, player drop etc. are plain logs.
+function Is-Crash($x) { return ($x -match '(?m)^(SUPER NOVA |freeze \(ANR\)|native crash )') -or (($x -match '(?m)^killed') -and ($x -match 'wasForeground=true')) }
+function Log-Head($l) { return (When $l.t) + $(if (Is-Crash $l.x) { ' · ⚠ יומן קריסה' } else { ' · יומן' }) }
 function Is-Admin($u) { return ($u.adm -or $script:admins[$u.id] -eq $true) }
 # S-510 (Roni 2026-11-29): whoever is watching right now is ALWAYS at the top of the list (then admins, then the newest); the list is redrawn after every presence update.
 function Is-Watching($u) { if (-not $script:devices) { return $false }; return [bool](@($script:devices[$u.id]) | Where-Object { $_ -and $_.playing -and -not $_.closed }) }
@@ -543,7 +546,7 @@ function Check-Crashes {
         $script:crash.logs = @(($new + $old) | Sort-Object -Property t -Descending | Select-Object -First 200)
         $script:crash.since = ($new | Measure-Object -Property t -Maximum).Maximum
         Save-Crash
-        try { $win.Title = "SUPER NOVA · ניהול · גרסה $PcVersion · ⚠ קריסה חדשה" } catch { }
+        try { $win.Title = "SUPER NOVA · ניהול · גרסה $PcVersion" + $(if (@($new | Where-Object { Is-Crash $_.x }).Count) { ' · ⚠ קריסה חדשה' } else { ' · יומן חדש' }) } catch { }
     } $null
 }
 
@@ -704,7 +707,7 @@ function Wa-Number($p) { $d = $p -replace '\D', ''; if ($d.StartsWith('0')) { $d
           <Button x:Name="BAll" Content="✉ הודעה לכל המשתמשים" Style="{StaticResource Ghost}"/>
           <Button x:Name="BUpdateAll" Content="⬇ עדכן את NOVA אצל כולם" Style="{StaticResource Ghost}"/>
           <Button x:Name="BLog" Content="📜 יומן הודעות" Style="{StaticResource Ghost}"/>
-          <Button x:Name="BCrash" Content="יומני קריסה" Style="{StaticResource Ghost}"/>
+          <Button x:Name="BCrash" Content="יומנים" Style="{StaticResource Ghost}"/>
           <Button x:Name="BRefresh" Content="⟳ רענן" Style="{StaticResource Ghost}"/>
           <Button x:Name="BAllDev" Content="📡 כל המכשירים" Style="{StaticResource Ghost}"/>
           <Button x:Name="BUpdate" Content="⬆ בדוק עדכון" Style="{StaticResource Ghost}"/>
@@ -903,8 +906,9 @@ function Refresh-UI {
     if ($ga) { $ui.MsgAll.Text = '✉ הודעה אחרונה לכולם: ' + (Msg-Counts $ga); $ui.MsgAll.Visibility = 'Visible' } else { $ui.MsgAll.Visibility = 'Collapsed' }
     $ui.BLog.Content = "📜 יומן הודעות ($(@($script:msgs).Count))"
     $cu = Crash-Unread
-    $ui.BCrash.Content = $(if ($cu -gt 0) { "⚠ יומני קריסה: $cu חדשים" } else { "יומני קריסה ($(@($script:crash.logs).Count))" })
-    $ui.BCrash.Foreground = Brush $(if ($cu -gt 0) { $Orange } else { '#EDEDF2' })
+    $cc = @($script:crash.logs | Where-Object { [int64]$_.t -gt [int64]$script:crash.read -and (Is-Crash $_.x) }).Count
+    $ui.BCrash.Content = $(if ($cc -gt 0) { "⚠ יומני קריסה: $cc חדשים" } elseif ($cu -gt 0) { "יומנים: $cu חדשים" } else { "יומנים ($(@($script:crash.logs).Count))" })
+    $ui.BCrash.Foreground = Brush $(if ($cc -gt 0) { $Orange } else { '#EDEDF2' })
     $q = $ui.Search.Text
     $shown = @($all | Where-Object { Matches $_ $q })
     $ui.Found.Text = "נמצאו $($shown.Count)"; $ui.Found.Visibility = $(if ($q.Trim()) { 'Visible' } else { 'Collapsed' })
@@ -1214,15 +1218,15 @@ function Sid-Report {
     return $out
 }
 function Show-Crashes {
-    $d = New-Dialog 'יומני קריסה מהטלוויזיות'
-    if (@($script:crash.logs).Count -eq 0) { [void](Add-Text $d 'אין יומני קריסה.' $null) }
+    $d = New-Dialog 'יומנים מהטלוויזיות'
+    if (@($script:crash.logs).Count -eq 0) { [void](Add-Text $d 'אין יומנים.' $null) }
     else {
         # S-499 (Roni 2026-11-25): one tap copies ALL the logs (every entry, newest first, with time) to paste to Claude
         [void](Add-Btn $d '📋 העתק את כל היומנים (הכול בבת אחת)' $false { param($x) $all = ((@($script:crash.logs) | ForEach-Object { (When $_.t) + "`r`n" + $_.x }) -join "`r`n`r`n──────────`r`n`r`n"); [Windows.Clipboard]::SetText("NOVA - $(@($script:crash.logs).Count) יומנים`r`n`r`n" + $all); Say "כל $(@($script:crash.logs).Count) היומנים הועתקו. אפשר להדביק ל-Claude." })
         [void](Add-Btn $d '🗑 נקה את כל היומנים' $false { param($x) $script:crash.logs = @(); Save-Crash; Close-Dlg $x $null } $Red)
         $t = New-Object Windows.Controls.TextBox; $t.IsReadOnly = $true; $t.TextWrapping = 'Wrap'; $t.VerticalScrollBarVisibility = 'Auto'; $t.Height = 420; $t.Width = 580
         $t.FlowDirection = 'LeftToRight'; $t.FontFamily = 'Consolas'; $t.FontSize = 12; $t.Background = Brush '#0B0D12'; $t.Foreground = Brush '#DDDDDD'
-        $t.Text = ((@($script:crash.logs) | ForEach-Object { (When $_.t) + "`r`n" + $_.x }) -join "`r`n`r`n──────────`r`n`r`n")
+        $t.Text = ((@($script:crash.logs) | ForEach-Object { (Log-Head $_) + "`r`n" + $_.x }) -join "`r`n`r`n──────────`r`n`r`n")
         [void]$d.panel.Children.Add($t); $d.t = $t
         [void](Add-Btn $d '🔎 השווה sid: מועדפים מול עולם' $false { param($x) foreach ($r in (Sid-Report)) { [void](Add-Text $x $r.t $(if ($r.bad) { $Red } else { $null })) } })
         [void](Add-Btn $d '📋 השווה sid והעתק ל-Claude' $false { param($x) [Windows.Clipboard]::SetText("NOVA sid מועדפים מול עולם:`r`n" + ((Sid-Report | ForEach-Object { $_.t }) -join "`r`n")); Say 'תוצאת ה-sid הועתקה. אפשר להדביק ל-Claude.' })
@@ -1232,7 +1236,7 @@ function Show-Crashes {
                 $script:crash.logs = @($script:crash.logs | Where-Object { [int64]$_.t -ne [int64]$v.t })
                 $script:crash.handled = @(@($script:crash.handled) + [int64]$v.t | Select-Object -Last 200)
                 Save-Crash; $v.btn.Visibility = 'Collapsed'
-                $x.t.Text = ((@($script:crash.logs) | ForEach-Object { (When $_.t) + "`r`n" + $_.x }) -join "`r`n`r`n──────────`r`n`r`n")
+                $x.t.Text = ((@($script:crash.logs) | ForEach-Object { (Log-Head $_) + "`r`n" + $_.x }) -join "`r`n`r`n──────────`r`n`r`n")
                 if (@($script:crash.logs).Count -eq 0) { Close-Dlg $x $null }
             } $Green
             $b.Tag.v = @{ t = $l.t; btn = $b }
