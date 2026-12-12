@@ -1,4 +1,5 @@
-﻿# Updated S-499 2026-11-25 (Claude Sonnet 5.5, thread "NOVA - בדיקת לוגים"): FIX window did not open (duplicate x:Name BUpdate from S-498 -> BUpdateUser); button "העתק את כל היומנים" at the top of the crash logs; PcVersion 33.
+﻿# Updated S-541 2026-12-12 (Claude Sonnet 5.5, thread "Auto-update NOVA Admin to latest version"): Roni: Admin updates itself silently (no card), message after; NOVA-Admin.cmd fetches the newest script first and falls back to .bak; PcVersion 35.
+# Updated S-499 2026-11-25 (Claude Sonnet 5.5, thread "NOVA - בדיקת לוגים"): FIX window did not open (duplicate x:Name BUpdate from S-498 -> BUpdateUser); button "העתק את כל היומנים" at the top of the crash logs; PcVersion 33.
 # Updated S-498 2026-11-24 (Claude Sonnet 5.5, thread "NOVA - בדיקת לוגים"): buttons "update NOVA" (one user) and "update everyone"; PcVersion 32.
 # Updated S-470 2026-11-19 (Claude Sonnet 5.5, thread "NOVA YouTube + freeze"): crash logs button "השווה sid" (Favourites vs World per channel); PcVersion 29.
 # Updated S-474 2026-11-20 (Claude Sonnet 5.5, thread "NOVA logs Technicolor"): every crash / BACK-timing / player-drop log is also written to access\crash_report.txt so Claude can read it directly; keeps 200 logs instead of 30; PcVersion 30.
@@ -42,7 +43,7 @@
 # Updated S-156 2026-10-29 (Claude Opus 5.5, thread "קרא md המשך"): "טופל" button per crash log, like the phone (crashes.json "handled").
 # Start: double-click C:\Projects\Streamer\NOVA-Admin.cmd (also makes a desktop shortcut "NOVA Admin").
 # ─────────────────────────────────────────────────────────────────────────────
-$PcVersion = 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
+$PcVersion = 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
 $ErrorActionPreference = 'Stop'
 $root      = 'C:\Projects\Streamer\access'
 $keyFile   = Join-Path $root 'github.key'
@@ -1435,14 +1436,7 @@ function Check-SelfUpdate([bool]$quiet = $false, [bool]$manual = $false) {
         }
         # S-164: from the timer, never in the middle of work: no open dialog, no sync, a minute without typing / clicking
         if ($quiet -and ($script:busy -or $win.OwnedWindows.Count -gt 0 -or ((Get-Date) - $script:lastInput).TotalSeconds -lt 60)) { return }
-        # S-396 (Roni 2026-11-14): a card with the new version number, "עדכן עכשיו" / "אחר כך"; nothing updates by itself any more. "אחר כך" skips that version until the next start.
-        if (-not $manual -and $script:updSkipped -eq [int]$a.version) { return }
-        $d1 = New-Dialog 'יש עדכון ל-NOVA Admin'
-        [void](Add-Text $d1 "גרסה חדשה: $($a.version)`nהגרסה שלך: $PcVersion`nהעדכון לוקח כמה שניות, המשתמשים וההגדרות נשמרים." $null)
-        [void](Add-Btn $d1 'עדכן עכשיו' $true { param($x) Close-Dlg $x 'now' })
-        [void](Add-Btn $d1 'אחר כך' $false { param($x) Close-Dlg $x 'later' })
-        [void]$d1.win.ShowDialog()
-        if ($d1.result -ne 'now') { $script:updSkipped = [int]$a.version; return }
+        # S-541 (Roni 2026-12-12): silent update, no card; the message comes AFTER the restart (marker file next to the script).
         try {
             $bytes = $script:http.GetByteArrayAsync([string]$a.url).GetAwaiter().GetResult()
             $body = $utf8.GetString($bytes)
@@ -1455,7 +1449,7 @@ function Check-SelfUpdate([bool]$quiet = $false, [bool]$manual = $false) {
                         $me = $PSCommandPath; if (-not $me) { $me = 'C:\Projects\Streamer\tools\nova_admin.ps1' }
             Copy-Item $me ($me + '.bak') -Force
             [IO.File]::WriteAllBytes($me, $bytes)
-            Say "עודכן לגרסה $($a.version). נפתח מחדש..."
+            try { [IO.File]::WriteAllText($me + '.updated', "$PcVersion>$($a.version)") } catch { }   # S-541
             Start-Process powershell -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-WindowStyle', 'Hidden', '-File', "`"$me`"")
             $win.Close()
         } catch { if ($manual) { Say 'העדכון נכשל. נסה שוב.' } }
@@ -1463,6 +1457,8 @@ function Check-SelfUpdate([bool]$quiet = $false, [bool]$manual = $false) {
 }
 
 $win.Add_ContentRendered({
+    try { [IO.File]::WriteAllText($PSCommandPath + '.ok', (Get-Date).ToString('o')) } catch { }   # S-541: tells the launcher the window opened
+    try { $um = $PSCommandPath + '.updated'; if (Test-Path $um) { $t = (Get-Content $um -Raw).Trim() -split '>'; Remove-Item $um -Force; Say "עודכן אוטומטית מגרסה $($t[0]) לגרסה $($t[1])." } } catch { }   # S-541
     Load-Cache; Refresh-UI
     if (Ready) { Load-All } else { Show-Settings }
     Check-SelfUpdate
