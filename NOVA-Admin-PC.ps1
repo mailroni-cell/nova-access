@@ -1,4 +1,5 @@
-﻿# Updated S-541 2026-12-12 (Claude Sonnet 5.5, thread "Auto-update NOVA Admin to latest version"): Roni: Admin updates itself silently (no card), message after; NOVA-Admin.cmd fetches the newest script first and falls back to .bak; PcVersion 35.
+﻿# Updated S-550 2026-12-13 (Claude Sonnet 5.5, thread "איך מעדכנים שם שרת בנובה"): button "החלף שרת לכולם" (server + provider user + password for every code, and the default for new users); PcVersion 37.
+# Updated S-541 2026-12-12 (Claude Sonnet 5.5, thread "Auto-update NOVA Admin to latest version"): Roni: Admin updates itself silently (no card), message after; NOVA-Admin.cmd fetches the newest script first and falls back to .bak; PcVersion 35.
 # Updated S-499 2026-11-25 (Claude Sonnet 5.5, thread "NOVA - בדיקת לוגים"): FIX window did not open (duplicate x:Name BUpdate from S-498 -> BUpdateUser); button "העתק את כל היומנים" at the top of the crash logs; PcVersion 33.
 # Updated S-498 2026-11-24 (Claude Sonnet 5.5, thread "NOVA - בדיקת לוגים"): buttons "update NOVA" (one user) and "update everyone"; PcVersion 32.
 # Updated S-470 2026-11-19 (Claude Sonnet 5.5, thread "NOVA YouTube + freeze"): crash logs button "השווה sid" (Favourites vs World per channel); PcVersion 29.
@@ -43,7 +44,7 @@
 # Updated S-156 2026-10-29 (Claude Opus 5.5, thread "קרא md המשך"): "טופל" button per crash log, like the phone (crashes.json "handled").
 # Start: double-click C:\Projects\Streamer\NOVA-Admin.cmd (also makes a desktop shortcut "NOVA Admin").
 # ─────────────────────────────────────────────────────────────────────────────
-$PcVersion = 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
+$PcVersion = 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
 $ErrorActionPreference = 'Stop'
 $root      = 'C:\Projects\Streamer\access'
 $keyFile   = Join-Path $root 'github.key'
@@ -712,6 +713,7 @@ function Wa-Number($p) { $d = $p -replace '\D', ''; if ($d.StartsWith('0')) { $d
           <Button x:Name="BAllDev" Content="📡 כל המכשירים" Style="{StaticResource Ghost}"/>
           <Button x:Name="BUpdate" Content="⬆ בדוק עדכון" Style="{StaticResource Ghost}"/>
           <Button x:Name="BSettings" Content="⚙ הגדרות" Style="{StaticResource Ghost}"/>
+          <Button x:Name="BServerAll" Content="🌐 החלף שרת לכולם" Style="{StaticResource Ghost}"/>
         </StackPanel>
       </DockPanel>
     </Border>
@@ -1345,6 +1347,42 @@ $ui.BLogin.Add_Click({
     if (($nu + $np) -match '[\u0590-\u05FF]') { Say 'משתמש או סיסמה הוקלדו בעברית. עבור לאנגלית (Alt+Shift) והקלד שוב.'; return }
     $id = $u.id; $nm = $u.name
     Work { Change { param($L) $x = Find $L.users $id; $x.d = Reseal $x @{ n = $x.name; u = $nu; p = $np }; $x.mod = Now-Ms }; $script:grants.Clear(); Check-Live } "פרטי ההתחברות של $nm שונו. הטלוויזיה תתעדכן לבד בתוך רבע שעה, או מיד בפתיחה הבאה."
+    $np = $null
+})
+$ui.BServerAll.Add_Click({
+    if (-not (Ready)) { Show-Settings; return }
+    $d = New-Dialog 'החלפת שרת לכולם'
+    $d.s = Add-Box $d 'כתובת שרת חדשה' $script:cfg.server $true $false
+    $d.u = Add-Box $d 'משתמש חדש אצל הספק' '' $true $false
+    [void](Add-Text $d 'סיסמה חדשה אצל הספק' $null)
+    $pw = New-Object Windows.Controls.PasswordBox; $pw.FlowDirection = 'LeftToRight'; $pw.Margin = (New-Object Windows.Thickness(0,0,0,10)); $pw.Padding = (New-Object Windows.Thickness(10,7,10,7)); $pw.FontSize = 15
+    $pw.Background = Brush '#151923'; $pw.Foreground = Brush '#FFFFFF'; $pw.BorderBrush = Brush '#333A48'; [void]$d.panel.Children.Add($pw); $d.p = $pw
+    [void](Add-Text $d 'הפרטים יוחלפו בכל הקודים (גם הכבויים), וגם יהיו ברירת המחדל למשתמש חדש. הטלוויזיות יתעדכנו לבד בתוך רבע שעה, בלי התקנה.' $null)
+    [void](Add-Btn $d 'החלף לכולם' $true { param($x) Close-Dlg $x 'ok' })
+    [void](Add-Btn $d 'ביטול' $false { param($x) Close-Dlg $x $null })
+    [void]$d.win.ShowDialog()
+    if ($d.result -ne 'ok') { $d.p.Clear(); return }
+    $sv = $d.s.Text.Trim(); $nu = $d.u.Text.Trim(); $np = $d.p.Password; $d.p.Clear()
+    if (-not $sv -or -not $nu -or -not $np) { Say 'חסר שרת, משתמש או סיסמה.'; return }
+    if (($nu + $np) -match '[\u0590-\u05FF]') { Say 'משתמש או סיסמה הוקלדו בעברית. עבור לאנגלית (Alt+Shift) והקלד שוב.'; return }
+    if ($sv -notmatch '^http') { $sv = 'http://' + $sv }
+    $sv = $sv.TrimEnd('/')
+    $cnt = @($script:users | Where-Object { -not $_.del }).Count
+    if (-not (Confirm 'להחליף שרת, משתמש וסיסמה לכולם?' "הכתובת החדשה: $sv`n$cnt קודים יעודכנו. אי אפשר לבטל, רק להחליף שוב.")) { $np = $null; return }
+    $script:srvDone = 0; $script:srvFail = 0
+    Work {
+        Change {
+            param($L)
+            $script:srvDone = 0; $script:srvFail = 0
+            foreach ($x in $L.users) {
+                if ($x.del) { continue }
+                try { $x.d = Reseal $x @{ s = $sv; u = $nu; p = $np }; $x.mod = Now-Ms; $script:srvDone++ } catch { $script:srvFail++ }
+            }
+            $L.cfg.server = $sv
+        }
+        $script:grants.Clear(); Check-Live
+        Say ("השרת הוחלף ב-$($script:srvDone) קודים" + $(if ($script:srvFail) { ", ולא הצלחתי ב-$($script:srvFail)" } else { '' }) + ". הטלוויזיות יתעדכנו לבד בתוך רבע שעה.")
+    }
     $np = $null
 })
 $ui.BExpiry.Add_Click({ $u = Cur; if ($u) { Pick-Expiry $u } })
