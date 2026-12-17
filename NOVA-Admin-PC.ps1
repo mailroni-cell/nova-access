@@ -1,4 +1,6 @@
-﻿# Updated S-551 2026-12-13 (Claude Sonnet 5.5, thread "איך מעדכנים שם שרת בנובה"): the "שנה משתמש וסיסמה" window also edits the server of one user (empty user / password = unchanged); PcVersion 38.
+﻿# Updated S-554 2026-12-14 (Claude Sonnet 5.5, thread "אין תגובה מהשרת באדמין"): the subscription check says the real reason (expired / wrong password / no answer), 4 checks at a time with one retry, the device state on its own line; PcVersion 40.
+# Updated S-553 2026-12-14 (Claude): account expiry also as a number of days or an exact date, and it can be set when creating a user; PcVersion 39.
+# Updated S-551 2026-12-13 (Claude Sonnet 5.5, thread "איך מעדכנים שם שרת בנובה"): the "שנה משתמש וסיסמה" window also edits the server of one user (empty user / password = unchanged); PcVersion 38.
 # Updated S-550 2026-12-13 (Claude Sonnet 5.5, thread "איך מעדכנים שם שרת בנובה"): button "החלף שרת לכולם" (server + provider user + password for every code, and the default for new users); PcVersion 37.
 # Updated S-541 2026-12-12 (Claude Sonnet 5.5, thread "Auto-update NOVA Admin to latest version"): Roni: Admin updates itself silently (no card), message after; NOVA-Admin.cmd fetches the newest script first and falls back to .bak; PcVersion 35.
 # Updated S-499 2026-11-25 (Claude Sonnet 5.5, thread "NOVA - בדיקת לוגים"): FIX window did not open (duplicate x:Name BUpdate from S-498 -> BUpdateUser); button "העתק את כל היומנים" at the top of the crash logs; PcVersion 33.
@@ -45,7 +47,7 @@
 # Updated S-156 2026-10-29 (Claude Opus 5.5, thread "קרא md המשך"): "טופל" button per crash log, like the phone (crashes.json "handled").
 # Start: double-click C:\Projects\Streamer\NOVA-Admin.cmd (also makes a desktop shortcut "NOVA Admin").
 # ─────────────────────────────────────────────────────────────────────────────
-$PcVersion = 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
+$PcVersion = 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
 $ErrorActionPreference = 'Stop'
 $root      = 'C:\Projects\Streamer\access'
 $keyFile   = Join-Path $root 'github.key'
@@ -63,6 +65,7 @@ New-Item -ItemType Directory -Force -Path $root | Out-Null
 try {
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Net.Http, Microsoft.VisualBasic
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+[Net.ServicePointManager]::DefaultConnectionLimit = 8   # S-554: PowerShell 5.1 allows only 2 per server, waiting checks timed out
 
 # ── small helpers ────────────────────────────────────────────────────────────
 function Now-S { [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
@@ -394,28 +397,62 @@ function Fail-Reason($t) {
     } catch { }
     return 'אין חיבור לשרת'
 }
+# S-554: why the provider refused, from its own error page or status word; $null = not recognised
+function Page-Reason($text) {
+    $plain = [string]$text -replace '(?is)<(script|style).*?</\1>', ' ' -replace '<[^>]+>', ' '
+    if ($plain -match '(?i)\bEXPIRED\b|has expired') { return 'המנוי פג אצל הספק' }
+    if ($plain -match '(?i)INVALID_CREDENTIALS|password is invalid') { return 'משתמש או סיסמה שגויים' }
+    if ($plain -match '(?i)\bBANNED\b') { return 'המנוי נחסם אצל הספק' }
+    if ($plain -match '(?i)^\s*DISABLED\s*$|\b(account|user|subscription|line)\s+(is\s+|has been\s+)?disabled\b') { return 'המנוי כבוי אצל הספק' }
+    return $null
+}
+# S-554: one answer of player_api -> what the list shows. noAnswer = we could not find out (try again), not a verdict about the subscription.
+function Read-Answer($text, $netError) {
+    if ($null -eq $text) { return @{ ok = $false; noAnswer = $true; error = $(if ($netError) { $netError } else { 'אין חיבור לשרת' }) } }
+    try { $info = ($text | ConvertFrom-Json).user_info } catch { $info = $null }
+    if (-not $info) {
+        $why = Page-Reason $text
+        if ($why) { return @{ ok = $false; noAnswer = $false; error = $why } }
+        return @{ ok = $false; noAnswer = $true; error = 'השרת לא החזיר פרטים' }
+    }
+    if ([string]$info.auth -eq '0') { return @{ ok = $false; noAnswer = $false; error = 'משתמש או סיסמה שגויים' } }
+    $exp = $null; $n = 0L; if ([int64]::TryParse([string]$info.exp_date, [ref]$n)) { $exp = $n }
+    $a = 0; [void][int]::TryParse([string]$info.active_cons, [ref]$a); $m = 0; [void][int]::TryParse([string]$info.max_connections, [ref]$m)
+    return @{ ok = $true; noAnswer = $false; status = [string]$info.status; active = $a; max = $m; exp = $exp }
+}
+# S-554: at most 4 checks in flight, so a check's 15 seconds are not spent waiting in line; one retry when there was no answer
+$script:chkQ = New-Object System.Collections.Queue; $script:chkRun = 0
+function Live-Next {
+    while ($script:chkRun -lt 4 -and $script:chkQ.Count) {
+        $c = $script:chkQ.Dequeue(); $before = $script:jobs.Count
+        Fetch $c.url { param($text, $c) Live-Done $text $c } $c
+        if ($script:jobs.Count -gt $before) { $script:chkRun++ }
+        else { $script:live[$c.id] = @{ ok = $false; noAnswer = $false; error = 'כתובת השרת לא תקינה'; at = (Now-S) } }
+    }
+}
+function Live-Done($text, $c) {
+    $script:chkRun--
+    try {
+        $r = Read-Answer $text $script:fetchErr
+        if ($r.noAnswer -and $c.tries -lt 1) { $c.tries++; $script:chkQ.Enqueue($c) }
+        else { $r.at = Now-S; $script:live[$c.id] = $r }
+    } finally { Live-Next }
+}
 function Check-Live {
+    $script:chkQ.Clear()
     foreach ($u in @($script:users | Where-Object { $_.active -and -not $_.del })) {
         $g = $script:grants[$u.id + $u.d]
         if (-not $g) {
             $o = Open-Entry $u
-            if (-not $o) { $script:live[$u.id] = @{ ok = $false; error = 'הקוד לא נפתח' }; continue }
+            if (-not $o) { $script:live[$u.id] = @{ ok = $false; noAnswer = $false; error = 'הקוד לא נפתח'; at = (Now-S) }; continue }
             $g = @{ s = ([string]$o.s).TrimEnd('/'); u = [string]$o.u; p = [string]$o.p; a = ([string](Prop $o 'a' '') -eq '1') }
             $script:grants[$u.id + $u.d] = $g
         }
         $script:admins[$u.id] = $g.a
         $url = $g.s + '/player_api.php?username=' + [Uri]::EscapeDataString($g.u) + '&password=' + [Uri]::EscapeDataString($g.p)
-        Fetch $url {
-            param($text, $id)
-            if ($null -eq $text) { $script:live[$id] = @{ ok = $false; error = $(if ($script:fetchErr) { $script:fetchErr } else { 'אין חיבור לשרת' }) }; return }
-            try { $info = ($text | ConvertFrom-Json).user_info } catch { $info = $null }
-            if (-not $info) { $script:live[$id] = @{ ok = $false; error = 'השרת לא החזיר פרטים' }; return }
-            if ([string]$info.auth -eq '0') { $script:live[$id] = @{ ok = $false; error = 'משתמש או סיסמה שגויים' }; return }
-            $exp = $null; $n = 0L; if ([int64]::TryParse([string]$info.exp_date, [ref]$n)) { $exp = $n }
-            $a = 0; [void][int]::TryParse([string]$info.active_cons, [ref]$a); $m = 0; [void][int]::TryParse([string]$info.max_connections, [ref]$m)
-            $script:live[$id] = @{ ok = $true; status = [string]$info.status; active = $a; max = $m; exp = $exp }
-        } $u.id
+        $script:chkQ.Enqueue(@{ id = $u.id; url = $url; tries = 0 })
     }
+    Live-Next
 }
 # S-269: the live connection bar (SyncState): relay answer + shared list, with the time of the last good read
 $script:relayAt = 0; $script:relayOk = $null; $script:syncAt = 0; $script:syncOk = $null
@@ -616,17 +653,31 @@ function Invite-Text($u) {
 }
 $SharedText = 'שים לב: הקוד שלך פתוח כרגע ביותר ממכשיר אחד. הקוד אישי ומיועד למכשיר אחד בלבד. אם זה לא אתה, פנה אלינו.'
 $Green = '#5BD68A'; $Gold = '#F5C76B'; $Red = '#F06B6B'; $Orange = '#F5A35B'; $Muted = '#8A8A98'
-function Status-Of($u) {
-    $st = $script:live[$u.id]; $devs = @($script:devices[$u.id] | Where-Object { $_ })
+# S-554 (Roni 2026-12-14): the subscription and the device are two separate lines; a failed check never hides what the device does.
+function Sub-State($u) {
+    $st = $script:live[$u.id]
     if (-not $u.active) { return @($Muted, 'כבוי') }
     if (Expired $u) { return @($Red, "פג תוקף ב-$(Day $u.x)") }
-    if (-not $st) { return @($Muted, 'בודק...') }
-    if (-not $st.ok) { return @($Red, $st.error) }
-    if ($st.status -and $st.status -ne 'Active') { return @($Red, "בשרת: $($st.status)") }
+    if (-not $st) { return @($Muted, 'מנוי: בודק...') }
+    $at = $(if ($st.at) { " · נבדק $(When $st.at)" } else { '' })
+    if (-not $st.ok) {
+        if (-not $st.noAnswer) { return @($Red, "מנוי: ❌ $($st.error)$at") }
+        $watching = [bool](@($script:devices[$u.id]) | Where-Object { $_ -and $_.playing })
+        return @($(if ($watching) { $Gold } else { $Red }), "מנוי: ⚠ $($st.error)$at")
+    }
+    $bad = switch ([string]$st.status) { 'Expired' { 'המנוי פג אצל הספק' } 'Banned' { 'המנוי נחסם אצל הספק' } 'Disabled' { 'המנוי כבוי אצל הספק' } 'Active' { '' } '' { '' } default { "בשרת: $($st.status)" } }
+    if (-not $bad -and $st.exp -and $st.exp -lt (Now-S)) { $bad = 'המנוי פג אצל הספק' }
+    if ($bad) { return @($Red, "מנוי: ❌ $bad$at") }
+    return @($Green, "מנוי: ✅ תקין$at")
+}
+function Dev-State($u) {
+    if (-not $u.active) { return @($Muted, '') }
+    $devs = @($script:devices[$u.id] | Where-Object { $_ })
     $stale = ''; if ($devs.Count) { $ag = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - [int64](@($devs | ForEach-Object { $_.at }) | Measure-Object -Maximum).Maximum; if ($ag -gt 120) { $stale = " · דיווח אחרון לפני $([int][Math]::Floor($ag / 60)) דק'" } }   # S-397
-    if ($devs | Where-Object { $_.playing }) { return @($Green, ('צופה עכשיו' + $stale)) }
-    if ($devs.Count) { return @($Gold, ('NOVA פתוחה · לא צופה' + $stale)) }
-    return @($Muted, 'פעיל · NOVA סגורה')
+    if ($devs | Where-Object { $_.playing }) { return @($Green, ('מכשיר: צופה עכשיו' + $stale)) }
+    if ($devs.Count) { return @($Gold, ('מכשיר: NOVA פתוחה · לא צופה' + $stale)) }
+    $last = [int64](Journey $u).l
+    return @($Muted, ('מכשיר: NOVA סגורה' + $(if ($last -gt 0) { " · נראה לאחרונה $(When $last)" } else { ' · עוד לא נראה' })))
 }
 function Inst-MaxVer($i) { $m = 0; foreach ($p in $i.d.PSObject.Properties) { if ([int]$p.Value.ver -gt $m) { $m = [int]$p.Value.ver } }; return $m }
 function Install-Tag($u) {
@@ -749,7 +800,8 @@ function Wa-Number($p) { $d = $p -replace '\D', ''; if ($d.StartsWith('0')) { $d
                 </StackPanel>
                 <StackPanel>
                   <TextBlock Text="{Binding Name}" Foreground="{Binding NameFg}" FontSize="16" FontWeight="SemiBold"/>
-                  <TextBlock Text="{Binding Sub}" Foreground="{Binding SubFg}" FontSize="13"/>
+                  <TextBlock Text="{Binding Sub}" Foreground="{Binding SubFg}" FontSize="13" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Dev}" Foreground="{Binding DevFg}" FontSize="13" Visibility="{Binding DevVis}" TextWrapping="Wrap"/>
                   <TextBlock Text="{Binding Extra}" Foreground="{Binding ExtraFg}" FontSize="12" Visibility="{Binding ExtraVis}" TextWrapping="Wrap"/>
                   <TextBlock Text="{Binding Msg}" Foreground="{Binding MsgFg}" FontSize="12" FontWeight="Bold" Visibility="{Binding MsgVis}"/>
                 </StackPanel>
@@ -766,7 +818,8 @@ function Wa-Number($p) { $d = $p -replace '\D', ''; if ($d.StartsWith('0')) { $d
               <TextBlock x:Name="CCode" DockPanel.Dock="Right" FontSize="26" FontWeight="Bold" Foreground="#F5C76B" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalAlignment="Center"/>
               <TextBlock x:Name="CName" FontSize="28" FontWeight="Bold"/>
             </DockPanel>
-            <TextBlock x:Name="CStatus" FontSize="15" Margin="0,4,0,0"/>
+            <TextBlock x:Name="CStatus" FontSize="15" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            <TextBlock x:Name="CDev" FontSize="15" Margin="0,2,0,0" TextWrapping="Wrap"/>
             <TextBlock x:Name="CInfo" Foreground="#A8A8B8" FontSize="14" Margin="0,4,0,0" TextWrapping="Wrap"/>
             <TextBlock x:Name="CShared" Foreground="#F5A35B" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
             <Button x:Name="BShared" Content="שלח הודעה: הקוד בשימוש ביותר ממכשיר אחד" Style="{StaticResource Gold}" HorizontalAlignment="Left" Visibility="Collapsed"/>
@@ -917,7 +970,7 @@ function Refresh-UI {
     $ui.Found.Text = "נמצאו $($shown.Count)"; $ui.Found.Visibility = $(if ($q.Trim()) { 'Visible' } else { 'Collapsed' })
     $ui.Empty.Visibility = $(if ($all.Count) { 'Collapsed' } else { 'Visible' })
     $rows = @($shown | ForEach-Object {
-        $u = $_; $st = Status-Of $u; $tg = Install-Tag $u; $adm = Is-Admin $u
+        $u = $_; $st = Sub-State $u; $dst = Dev-State $u; $tg = Install-Tag $u; $adm = Is-Admin $u
         $ex = @(); $exc = $Muted
         if ($adm) { $ex += 'קוד מנהל · נספר לבדיקות' }
         $l = $script:live[$u.id]; if ($l -and $l.exp) { $ex += "בתוקף עד $(Day $l.exp)" }
@@ -928,7 +981,7 @@ function Refresh-UI {
         $lm = Last-Msg $u; $ms = $(if ($lm) { Msg-State $lm $u.id } else { @($Muted, '') })   # S-158
         $tagBg = $(if ($tg[0] -eq $Green) { '#1F3A2A' } elseif ($tg[0] -eq $Orange) { '#3A321F' } else { '#252830' })
         [pscustomobject]@{ Id = $u.id; Name = $(if ($adm) { "👑 $($u.name)" } else { $u.name }); NameFg = $(if ($adm) { $Gold } else { '#FFFFFF' })
-            Sub = $st[1]; SubFg = $st[0]; Tag = $tg[1]; TagFg = $tg[0]; TagBg = $tagBg; Code = ($u.pretty -replace '-', '')
+            Sub = $st[1]; SubFg = $st[0]; Dev = $dst[1]; DevFg = $dst[0]; DevVis = $(if ($dst[1]) { 'Visible' } else { 'Collapsed' }); Tag = $tg[1]; TagFg = $tg[0]; TagBg = $tagBg; Code = ($u.pretty -replace '-', '')
             Extra = ($ex -join "`n"); ExtraFg = $exc; ExtraVis = $(if ($ex.Count) { 'Visible' } else { 'Collapsed' })
             Msg = $ms[1]; MsgFg = $ms[0]; MsgVis = $(if ($lm) { 'Visible' } else { 'Collapsed' }) }
     })
@@ -954,7 +1007,8 @@ function Show-Card {
     $ui.Card.Visibility = 'Visible'; $ui.Pick.Visibility = 'Collapsed'
     $adm = Is-Admin $u
     $ui.CName.Text = $(if ($adm) { "👑 $($u.name)" } else { $u.name }); $ui.CCode.Text = ($u.pretty -replace '-', '')
-    $st = Status-Of $u; $ui.CStatus.Text = $st[1]; $ui.CStatus.Foreground = Brush $st[0]
+    $st = Sub-State $u; $ui.CStatus.Text = $st[1]; $ui.CStatus.Foreground = Brush $st[0]
+    $dst = Dev-State $u; $ui.CDev.Text = $dst[1]; $ui.CDev.Foreground = Brush $dst[0]
     $info = @(); if ($u.phone) { $info += "טלפון: $($u.phone)" }; if ($u.mail) { $info += "מייל: $($u.mail)" }
     if (-not $adm) { $info += $(if ($u.x -gt 0) { "תוקף החשבון: עד $(Day $u.x)" } else { 'תוקף החשבון: ללא הגבלה' }) }
     $devs = @($script:devices[$u.id] | Where-Object { $_ })
@@ -1034,12 +1088,17 @@ function New-User {
     $d.s = Add-Box $d 'שרת' $script:cfg.server $true $false
     $d.ph = Add-Box $d 'טלפון לוואטסאפ (לא חובה)' '' $true $false
     $d.m = Add-Box $d 'מייל (לא חובה)' '' $true $false
+    $d.until = [int64]0   # S-553: the end date of the new account (0 = no limit)
+    $d.eb = Add-Btn $d '📅 תוקף החשבון: ללא הגבלה' $false { param($x)
+        $t = Choose-Expiry 'תוקף החשבון החדש' 0 $x.win
+        if ($null -ne $t) { $x.until = [int64]$t; $x.eb.Content = $(if ($x.until -gt 0) { "📅 תוקף החשבון: עד $(Day $x.until)" } else { '📅 תוקף החשבון: ללא הגבלה' }) } }
     [void](Add-Btn $d 'צור קוד' $true { param($x) Close-Dlg $x 'ok' })
     [void](Add-Btn $d 'ביטול' $false { param($x) Close-Dlg $x $null })
     [void]$d.win.ShowDialog()
     if ($d.result -ne 'ok') { return }
     $name = $d.n.Text.Trim(); $user = $d.u.Text.Trim(); $pass = $d.p.Password; $server = $d.s.Text.Trim(); $phone = $d.ph.Text.Trim(); $mail = $d.m.Text.Trim()
     $d.p.Clear()
+    $until = [int64]$d.until
     if (-not $name -or -not $user -or -not $pass -or -not $server) { Say 'חסר פרט: שם, משתמש, סיסמה ושרת.'; return }
     if (($user + $pass) -match '[\u0590-\u05FF]') { Say 'משתמש או סיסמה הוקלדו בעברית. עבור לאנגלית (Alt+Shift) והקלד שוב.'; return }
     if ($server -notmatch '^http') { $server = 'http://' + $server }
@@ -1050,7 +1109,7 @@ function New-User {
             $code = New-Code @($L.users | ForEach-Object { $_.id })
             $plain = '{"n":' + (Js $name) + ',"s":' + (Js $server) + ',"u":' + (Js $user) + ',"p":' + (Js $pass) + '}'
             $nu = New-U ([pscustomobject]@{ id = (IdOf $code); name = $name; pretty = (Pretty $code); d = (Seal (CodeKey $code) $plain); date = (Get-Date -Format 'yyyy-MM-dd HH:mm')
-                active = $true; phone = $phone; mail = $mail; mod = (Now-Ms); del = $false; x = 0; adm = $false })
+                active = $true; phone = $phone; mail = $mail; mod = (Now-Ms); del = $false; x = $until; adm = $false })
             $L.users = @($nu) + @($L.users); $L.cfg.server = $server
             $script:newId = $nu.id
         }
@@ -1059,21 +1118,55 @@ function New-User {
     $pass = $null
     if ($script:newId) { $script:sel = $script:newId; Refresh-UI }
 }
-function Pick-Expiry($u) {
-    $now = Now-S; $base = [Math]::Max($now, [int64]$u.x)
-    $d = New-Dialog "תוקף החשבון של $($u.name)"
-    [void](Add-Text $d $(if ($u.x -gt 0) { if ($u.x -gt $now) { "עכשיו: עד $(Day $u.x). הארכה נספרת מהתאריך הזה." } else { "פג ב-$(Day $u.x). נספר מהיום." } } else { 'עכשיו: ללא הגבלה.' }) $null)
+# S-553 2026-12-14 (Claude): custom expiry, a number of days or an exact end date (same as the phone Admin).
+# Returns the end time (epoch seconds) or $null when nothing valid was given. Days count from $base; a date ends at 23:59:59.
+function Get-CustomExpiry([string]$days, $date, [int64]$base) {
+    $days = $days.Trim()
+    if ($days -and $date) { return $null }
+    if ($days) {
+        $n = 0
+        if (-not [int]::TryParse($days, [ref]$n) -or $n -lt 1 -or $n -gt 3650) { return $null }
+        return [DateTimeOffset]::FromUnixTimeSeconds($base).AddDays($n).ToUnixTimeSeconds()
+    }
+    if (-not $date -or ([datetime]$date).Date -lt (Get-Date).Date) { return $null }
+    return ([DateTimeOffset]([datetime]$date).Date.AddDays(1).AddSeconds(-1)).ToUnixTimeSeconds()
+}
+function Ask-CustomExpiry([int64]$base, $owner) {
+    $d = New-Dialog 'תוקף מותאם אישית'; if ($owner) { $d.win.Owner = $owner }
+    $d.base = $base
+    $d.n = Add-Box $d "מספר ימים (נספר מ-$(Day $base))" '' $true $false
+    [void](Add-Text $d 'או תאריך סיום מדויק' $null)
+    $dp = New-Object Windows.Controls.DatePicker; $dp.DisplayDateStart = (Get-Date).Date; $dp.Margin = (New-Object Windows.Thickness(0,0,0,10)); $dp.Foreground = Brush '#000000'; $dp.Background = Brush '#FFFFFF'
+    [void]$d.panel.Children.Add($dp); $d.dp = $dp
+    $d.err = Add-Text $d '' $Red
+    [void](Add-Btn $d 'שמור' $true { param($x)
+            $t = Get-CustomExpiry $x.n.Text $x.dp.SelectedDate $x.base
+            if ($null -eq $t) { $x.err.Text = 'מלא רק אחד: מספר ימים (1 עד 3650), או תאריך מהיום והלאה.' } else { Close-Dlg $x $t } })
+    [void](Add-Btn $d 'ביטול' $false { param($x) Close-Dlg $x $null })
+    [void]$d.win.ShowDialog(); return $d.result
+}
+# The expiry choices. $current = the account's end time now (0 = none). Returns the new end time, 0 = no limit, $null = cancelled.
+function Choose-Expiry($title, [int64]$current, $owner) {
+    $now = Now-S; $base = [Math]::Max($now, $current)
+    $d = New-Dialog $title; if ($owner) { $d.win.Owner = $owner }
+    $d.base = $base
+    [void](Add-Text $d $(if ($current -gt 0) { if ($current -gt $now) { "עכשיו: עד $(Day $current). הארכה נספרת מהתאריך הזה." } else { "פג ב-$(Day $current). נספר מהיום." } } else { 'עכשיו: ללא הגבלה.' }) $null)
     foreach ($o in @(@(1, 'חודש'), @(3, '3 חודשים'), @(6, 'חצי שנה'), @(12, 'שנה'))) {
         $t = [DateTimeOffset]::FromUnixTimeSeconds($base).AddMonths($o[0]).ToUnixTimeSeconds()
         $b = Add-Btn $d "$($o[1]) (עד $(Day $t))" $false { param($x, $v) Close-Dlg $x $v }
         $b.Tag.v = $t
     }
+    [void](Add-Btn $d 'מותאם אישית (ימים או תאריך)' $false { param($x) $t = Ask-CustomExpiry $x.base $x.win; if ($null -ne $t) { Close-Dlg $x $t } })
     $b = Add-Btn $d 'ללא הגבלה' $false { param($x) Close-Dlg $x 0 }
-    if ($u.x -gt $now) { $b = Add-Btn $d 'סיים היום' $false { param($x) Close-Dlg $x (Now-S) } $Red }
+    if ($current -gt $now) { $b = Add-Btn $d 'סיים היום' $false { param($x) Close-Dlg $x (Now-S) } $Red }
     [void](Add-Btn $d 'ביטול' $false { param($x) Close-Dlg $x $null })
     [void]$d.win.ShowDialog()
-    if ($null -eq $d.result) { return }
-    $until = [int64]$d.result; $id = $u.id; $nm = $u.name
+    return $d.result
+}
+function Pick-Expiry($u) {
+    $t = Choose-Expiry "תוקף החשבון של $($u.name)" ([int64]$u.x) $null
+    if ($null -eq $t) { return }
+    $until = [int64]$t; $id = $u.id; $nm = $u.name
     Work { Change { param($L) $x = Find $L.users $id; $x.x = $until; $x.mod = Now-Ms } } $(if ($until -gt 0) { "$nm בתוקף עד $(Day $until)." } else { "ל-$nm אין תאריך סיום." })
 }
 # S-385 2026-11-09 (Claude, thread "Build NOVA app for Windows"): Roni: one device streams per code; more devices at once only when set here (same as the phone Admin).
