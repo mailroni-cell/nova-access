@@ -47,7 +47,7 @@
 # Updated S-156 2026-10-29 (Claude Opus 5.5, thread "קרא md המשך"): "טופל" button per crash log, like the phone (crashes.json "handled").
 # Start: double-click C:\Projects\Streamer\NOVA-Admin.cmd (also makes a desktop shortcut "NOVA Admin").
 # ─────────────────────────────────────────────────────────────────────────────
-$PcVersion = 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
+$PcVersion = 42   # S-563: suggest a translation; S-562: searches that found nothing + search words; was 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
 $ErrorActionPreference = 'Stop'
 $root      = 'C:\Projects\Streamer\access'
 $keyFile   = Join-Path $root 'github.key'
@@ -761,6 +761,7 @@ function Wa-Number($p) { $d = $p -replace '\D', ''; if ($d.StartsWith('0')) { $d
           <Button x:Name="BUpdateAll" Content="⬇ עדכן את NOVA אצל כולם" Style="{StaticResource Ghost}"/>
           <Button x:Name="BLog" Content="📜 יומן הודעות" Style="{StaticResource Ghost}"/>
           <Button x:Name="BCrash" Content="יומנים" Style="{StaticResource Ghost}"/>
+          <Button x:Name="BSearchLog" Content="🔎 חיפושים שלא נמצאו" Style="{StaticResource Ghost}"/>
           <Button x:Name="BRefresh" Content="⟳ רענן" Style="{StaticResource Ghost}"/>
           <Button x:Name="BAllDev" Content="📡 כל המכשירים" Style="{StaticResource Ghost}"/>
           <Button x:Name="BUpdate" Content="⬆ בדוק עדכון" Style="{StaticResource Ghost}"/>
@@ -1379,6 +1380,59 @@ $ui.BNew.Add_Click({ if (Ready) { New-User } else { Show-Settings } })
 $ui.BAll.Add_Click({ $t = Ask 'הודעה לכל המשתמשים' 'ההודעה תופיע על המסך של כל המשתמשים הפעילים.' '' $false $true 'שלח'; if ($t) { Send-Message (Shown-Users) $t } })
 $ui.BCrash.Add_Click({ Show-Crashes })
 $ui.BLog.Add_Click({ Show-MsgLog $null })   # S-158
+# S-562: what people searched in NOVA and did not find, and the words that teach the search
+function Search-Call($body) {
+    $url = $RelayHost + 'search/' + (H24 "words|$NovaSalt")
+    try {
+        if ($body) { $r = Invoke-WebRequest -UseBasicParsing -Method Post -Uri $url -Body $utf8.GetBytes(($body | ConvertTo-Json -Compress)) -TimeoutSec 15 }
+        else { $r = Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 15 }
+        return ($utf8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json)
+    } catch { return $null }
+}
+function Show-SearchLog {
+    $data = Search-Call $null
+    if (-not $data) { Say 'אין תשובה מהשרת. כדאי לבדוק את האינטרנט ולנסות שוב.'; return }
+    $d = New-Dialog 'חיפושים שלא נמצאו'
+    [void](Add-Text $d 'ללמד את החיפוש מילה:' $Gold)
+    $d.he = Add-Box $d 'בעברית (למשל ביין)' '' $false $false
+    $d.en = Add-Box $d 'באנגלית (למשל bein)' '' $true $false
+    [void](Add-Btn $d '+ הוסף' $true { param($x)
+        if ($x.he.Text.Trim().Length -ge 2 -and $x.en.Text.Trim().Length -ge 2 -and (Search-Call @{ op = 'add'; he = $x.he.Text; en = $x.en.Text; q = [string]$x.q })) { $x.reopen = $true; $x.win.Close() } })
+    foreach ($w in @($data.words | Where-Object { $_ })) {
+        $b = Add-Btn $d ("🗑  $($w.he)  =  $($w.en)") $false { param($x, $v) }
+        $b.Tag = @{ dlg = $d; v = @{ op = 'del'; he = [string]$w.he; en = [string]$w.en }; click = { param($x, $v) if ((Confirm 'מחיקת מילה' "למחוק את $($v.he) = $($v.en)?") -and (Search-Call $v)) { $x.reopen = $true; $x.win.Close() } } }
+    }
+    [void](Add-Text $d 'לא נמצאו (90 יום, לחיצה = מחיקה מהרשימה):' $Gold)
+    $misses = @($data.miss | Where-Object { $_ })
+    if (-not $misses.Count) { [void](Add-Text $d 'אין עדיין.' $null) }
+    $sv = New-Object Windows.Controls.ScrollViewer; $sv.MaxHeight = 260; $sv.VerticalScrollBarVisibility = 'Auto'
+    $inner = @{ panel = (New-Object Windows.Controls.StackPanel) }; $sv.Content = $inner.panel
+    [void]$d.panel.Children.Add($sv)
+    $where = @{ all = 'חיפוש כללי'; movies = 'סרטים'; series = 'סדרות'; mylist = 'הרשימה שלי'; live = 'ערוצים'; sport = 'ספורט' }
+    foreach ($m in $misses) {
+        $b = Add-Btn $inner ("$($m.q)   ·   $($where[[string]$m.s])   ·   $($m.n) פעמים") $false { param($x, $v) }
+        $b.Tag = @{ dlg = $d; v = @{ op = 'forget'; q = [string]$m.q }; click = { param($x, $v) if ((Confirm 'מחיקה' "למחוק את '$($v.q)' מהרשימה?") -and (Search-Call $v)) { $x.reopen = $true; $x.win.Close() } } }
+        # S-563: suggest a translation; a pick fills the two boxes and Roni presses add
+        $sb = Add-Btn $inner '💬 הצע תרגום' $false { param($x, $v) }
+        $sb.Tag = @{ dlg = $d; v = [string]$m.q; click = { param($x, $v)
+            $r = Search-Call @{ op = 'suggest'; q = $v }
+            if (-not $r) { [void][Windows.MessageBox]::Show('אין תשובה מהשרת, נסה שוב', 'הצע תרגום'); return }
+            $t = New-Dialog "הצעות ל: $v"
+            $opts = @($r.s | Where-Object { $_ })
+            if (-not $opts.Count) { [void](Add-Text $t 'לא מצאתי הצעה. אפשר לכתוב ידנית.' $null) }
+            foreach ($o in $opts) {
+                $ob = Add-Btn $t "$($o.he)  =  $($o.en)" $true { param($y, $z) }
+                $ob.Tag = @{ dlg = $t; v = @{ he = [string]$o.he; en = [string]$o.en; q = $v; main = $x }; click = { param($y, $z) $z.main.he.Text = $z.he; $z.main.en.Text = $z.en; $z.main.q = $z.q; $y.win.Close() } }
+            }
+            [void](Add-Btn $t 'ביטול' $false { param($y) Close-Dlg $y $null })
+            [void]$t.win.ShowDialog() } }
+    }
+    if ($misses.Count) { [void](Add-Btn $d '🗑 מחק את כל החיפושים' $false { param($x) if ((Confirm 'מחיקה' 'למחוק את כל רשימת החיפושים?') -and (Search-Call @{ op = 'clear' })) { $x.reopen = $true; $x.win.Close() } } '#F06B6B') }
+    [void](Add-Btn $d 'סגור' $false { param($x) Close-Dlg $x $null })
+    [void]$d.win.ShowDialog()
+    if ($d.reopen) { Show-SearchLog }
+}
+$ui.BSearchLog.Add_Click({ Show-SearchLog })
 $ui.BMsgLog.Add_Click({ $u = Cur; if ($u) { Show-MsgLog $u.id } })
 $ui.BRefresh.Add_Click({ Load-All })
 $ui.BSettings.Add_Click({ Show-Settings })
