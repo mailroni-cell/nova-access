@@ -1,11 +1,11 @@
 {
-    "versionCode":  510,
-    "versionName":  "0.1.509",
+    "versionCode":  511,
+    "versionName":  "0.1.510",
     "url":  "https://github.com/mailroni-cell/nova-access/raw/main/NOVA.apk",
     "urls":  [
-                 "https://nova-relay.mail-roni.workers.dev/apk/020f1a8a8f9c5535d6987ca22fa240bdca8bf9b2",
-                 "https://cdn.jsdelivr.net/gh/mailroni-cell/nova-access@020f1a8a8f9c5535d6987ca22fa240bdca8bf9b2/NOVA.apk",
-                 "https://raw.githubusercontent.com/mailroni-cell/nova-access/020f1a8a8f9c5535d6987ca22fa240bdca8bf9b2/NOVA.apk"
+                 "https://nova-relay.mail-roni.workers.dev/apk/54808462e902e5254c4cc7ad0acaab4e1c633605",
+                 "https://cdn.jsdelivr.net/gh/mailroni-cell/nova-access@54808462e902e5254c4cc7ad0acaab4e1c633605/NOVA.apk",
+                 "https://raw.githubusercontent.com/mailroni-cell/nova-access/54808462e902e5254c4cc7ad0acaab4e1c633605/NOVA.apk"
              ],
     "admin":  {
                   "versionCode":  499,
