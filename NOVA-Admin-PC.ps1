@@ -1,4 +1,5 @@
-﻿# Updated S-554 2026-12-14 (Claude Sonnet 5.5, thread "אין תגובה מהשרת באדמין"): the subscription check says the real reason (expired / wrong password / no answer), 4 checks at a time with one retry, the device state on its own line; PcVersion 40.
+﻿# Updated S-601 2026-12-27 (Claude Sonnet 5.6, project "NOVA"): provider load counts each subscription line once; codes sharing a line are marked.
+# Updated S-554 2026-12-14 (Claude Sonnet 5.5, thread "אין תגובה מהשרת באדמין"): the subscription check says the real reason (expired / wrong password / no answer), 4 checks at a time with one retry, the device state on its own line; PcVersion 40.
 # Updated S-553 2026-12-14 (Claude): account expiry also as a number of days or an exact date, and it can be set when creating a user; PcVersion 39.
 # Updated S-551 2026-12-13 (Claude Sonnet 5.5, thread "איך מעדכנים שם שרת בנובה"): the "שנה משתמש וסיסמה" window also edits the server of one user (empty user / password = unchanged); PcVersion 38.
 # Updated S-550 2026-12-13 (Claude Sonnet 5.5, thread "איך מעדכנים שם שרת בנובה"): button "החלף שרת לכולם" (server + provider user + password for every code, and the default for new users); PcVersion 37.
@@ -47,7 +48,7 @@
 # Updated S-156 2026-10-29 (Claude Opus 5.5, thread "קרא md המשך"): "טופל" button per crash log, like the phone (crashes.json "handled").
 # Start: double-click C:\Projects\Streamer\NOVA-Admin.cmd (also makes a desktop shortcut "NOVA Admin").
 # ─────────────────────────────────────────────────────────────────────────────
-$PcVersion = 42   # S-563: suggest a translation; S-562: searches that found nothing + search words; was 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
+$PcVersion = 43   # S-601: one count per provider line, shared lines marked; was 42   # S-563: suggest a translation; S-562: searches that found nothing + search words; was 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
 $ErrorActionPreference = 'Stop'
 $root      = 'C:\Projects\Streamer\access'
 $keyFile   = Join-Path $root 'github.key'
@@ -942,6 +943,9 @@ function Load-All {
     } 'הכול מעודכן.'
 }
 
+# S-601: the provider line of a code (server + user, no password); codes on the same line are counted once
+function Line-Key($u) { $g = $script:grants[$u.id + $u.d]; if ($g) { return ($g.s + '|' + $g.u).ToLower() }; return [string]$u.id }
+
 # ── list + card ──────────────────────────────────────────────────────────────
 $script:sel = $null
 function Refresh-UI {
@@ -950,11 +954,14 @@ function Refresh-UI {
     $ui.NWatch.Text = @($all | Where-Object { @($script:devices[$_.id] | Where-Object { $_ -and $_.playing }).Count }).Count
     $ui.NEnd.Text = @($all | Where-Object { $l = $script:live[$_.id]; $l -and $l.exp -and $l.exp -ge $now -and $l.exp -le ($now + 7 * 86400) }).Count
     $ui.NOff.Text = @($all | Where-Object { -not $_.active }).Count
-    $ls = @($all | Where-Object { $_.active } | ForEach-Object { $script:live[$_.id] } | Where-Object { $_ -and $_.ok })
-    if ($ls.Count) {
-        $on = ($ls | ForEach-Object { $_.active } | Measure-Object -Sum).Sum; $max = ($ls | ForEach-Object { $_.max } | Measure-Object -Sum).Sum
+    # S-601: the provider's answer, each subscription line once, with a row per line
+    $lines = [ordered]@{}; foreach ($au in @($all | Where-Object { $_.active })) { $x = $script:live[$au.id]; if ($x -and $x.ok) { $k = Line-Key $au; if (-not $lines.Contains($k)) { $lines[$k] = @{ st = $x; names = @() } }; if ($x.at -gt $lines[$k].st.at) { $lines[$k].st = $x }; $lines[$k].names += $au.name } }
+    if ($lines.Count) {
+        $on = 0; $max = 0; foreach ($l in $lines.Values) { $on += $l.st.active; $max += $l.st.max }
         $pct = 0; if ($max -gt 0) { $pct = [int][Math]::Floor($on * 100 / $max) }
-        $t = "עומס על הספק עכשיו: $on $(if ($on -eq 1) { 'חיבור' } else { 'חיבורים' })"; if ($max -gt 0) { $t += " מתוך $max ($pct%)" }
+        $t = "לפי הספק עכשיו: $on $(if ($on -eq 1) { 'חיבור' } else { 'חיבורים' })"; if ($max -gt 0) { $t += " מתוך $max" }
+        $t += " · $(if ($lines.Count -eq 1) { 'מנוי אחד' } else { "$($lines.Count) מנויים" })"
+        foreach ($l in $lines.Values) { $t += "`n$($l.names -join ', '): $($l.st.active) מתוך $($l.st.max)" }
         $ui.Load.Text = $t; $ui.Load.Foreground = Brush $(if ($pct -ge 90) { $Red } elseif ($pct -ge 60) { $Orange } else { $Green }); $ui.Load.Visibility = 'Visible'
     } else { $ui.Load.Visibility = 'Collapsed' }
     $sh = @($all | Where-Object { -not (Is-Admin $_) -and @($script:devices[$_.id] | Where-Object { $_ -and -not $_.rule }).Count -gt 1 }).Count
@@ -977,6 +984,7 @@ function Refresh-UI {
         $l = $script:live[$u.id]; if ($l -and $l.exp) { $ex += "בתוקף עד $(Day $l.exp)" }
         if ($u.x -gt 0) { $ex += "NOVA עד $(Day $u.x)"; if (Expired $u) { $exc = $Red } }
         $sn = Shared-Note $u; if ($sn) { $ex += $sn; $exc = $Orange }
+        if ($u.active -and $script:grants[$u.id + $u.d]) { $k = Line-Key $u; $tw = @($all | Where-Object { $_.id -ne $u.id -and $_.active -and (Line-Key $_) -eq $k } | ForEach-Object { $_.name }); if ($tw.Count) { $ex += '🔗 אותו מנוי גם אצל: ' + ($tw -join ', '); $exc = $Orange } }   # S-601
         # S-348 (Roni 2026-11-08): every open device on the row itself: type, model and IP (external, then internal), no click needed
         foreach ($dv in @($script:devices[$u.id] | Where-Object { $_ })) { $ip = @(); if ($dv.info -and $dv.info['ip']) { $ip += [string]$dv.info['ip'] }; if ($dv.info -and $dv.info['li']) { $ip += [string]$dv.info['li'] }; $ex += (($(if ($dv.tv) { '📺' } else { '📱' })) + ' ' + $(if ($dv.model) { $dv.model } else { 'מכשיר' }) + $(if ($ip.Count) { ' · ' + ($ip -join ' / ') } else { '' })) }
         $lm = Last-Msg $u; $ms = $(if ($lm) { Msg-State $lm $u.id } else { @($Muted, '') })   # S-158
