@@ -1,4 +1,5 @@
-﻿# Updated S-607 2027-01-01 (Claude Sonnet 5.6): "update NOVA" opens a choice: optional or required (from next open / 1 day / 3 days), cancel; PcVersion 47.
+﻿# Updated S-609 2027-01-01 (Claude Sonnet 5.6): list of deleted users with a restore button; PcVersion 48.
+# Updated S-607 2027-01-01 (Claude Sonnet 5.6): "update NOVA" opens a choice: optional or required (from next open / 1 day / 3 days), cancel; PcVersion 47.
 # Updated S-605 2026-12-31 (Claude Opus 5.6, project "NOVA"): the network address of the last connection is kept per device and shown also when NOVA is closed (Roni).
 # Updated S-604 2026-12-31 (Claude Opus 5.6, project "NOVA"): "last seen" and version also come from the relay's 30-day device list, not only from the last 12 h of messages.
 # Updated S-602 2026-12-27 (Claude Opus 5.6, project "NOVA"): button "searches not found" and its window removed (Roni).
@@ -52,7 +53,7 @@
 # Updated S-156 2026-10-29 (Claude Opus 5.5, thread "קרא md המשך"): "טופל" button per crash log, like the phone (crashes.json "handled").
 # Start: double-click C:\Projects\Streamer\NOVA-Admin.cmd (also makes a desktop shortcut "NOVA Admin").
 # ─────────────────────────────────────────────────────────────────────────────
-$PcVersion = 47   # S-607: optional / required NOVA update; was 46   # S-605: network address of the last connection; was 45   # S-604: last seen / version from the relay's 30-day device list; was 44   # S-602: "searches not found" button removed; was 43   # S-601: one count per provider line, shared lines marked; was 42   # S-563: suggest a translation; S-562: searches that found nothing + search words; was 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
+$PcVersion = 48   # S-609: list of deleted users with restore; was 47   # S-607: optional / required NOVA update; was 46   # S-605: network address of the last connection; was 45   # S-604: last seen / version from the relay's 30-day device list; was 44   # S-602: "searches not found" button removed; was 43   # S-601: one count per provider line, shared lines marked; was 42   # S-563: suggest a translation; S-562: searches that found nothing + search words; was 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
 $ErrorActionPreference = 'Stop'
 $root      = 'C:\Projects\Streamer\access'
 $keyFile   = Join-Path $root 'github.key'
@@ -780,6 +781,7 @@ function Wa-Number($p) { $d = $p -replace '\D', ''; if ($d.StartsWith('0')) { $d
           <Button x:Name="BAllDev" Content="📡 כל המכשירים" Style="{StaticResource Ghost}"/>
           <Button x:Name="BUpdate" Content="⬆ בדוק עדכון" Style="{StaticResource Ghost}"/>
           <Button x:Name="BSettings" Content="⚙ הגדרות" Style="{StaticResource Ghost}"/>
+          <Button x:Name="BDeleted" Content="♻ משתמשים שנמחקו" Style="{StaticResource Ghost}"/>
           <Button x:Name="BServerAll" Content="🌐 החלף שרת לכולם" Style="{StaticResource Ghost}"/>
         </StackPanel>
       </DockPanel>
@@ -1288,6 +1290,33 @@ function Show-MsgLog($uid) {
     [void]$d.win.ShowDialog()
     if ($d.reopen) { Show-MsgLog $uid }   # S-166: after a delete
 }
+# S-609 (Roni): a delete only marks the user, so a deleted user can come back with the same code.
+function Show-Deleted {
+    $d = New-Dialog 'משתמשים שנמחקו'
+    $sv = New-Object Windows.Controls.ScrollViewer; $sv.MaxHeight = 480; $sv.VerticalScrollBarVisibility = 'Auto'
+    $box = New-Object Windows.Controls.StackPanel; $sv.Content = $box; [void]$d.panel.Children.Add($sv)
+    $d.box = $box
+    $gone = @($script:users | Where-Object { $_.del } | Sort-Object -Property @{ Expression = { [int64]$_.mod }; Descending = $true })
+    if (-not $gone.Count) { [void](Add-Text @{ panel = $box } 'אין משתמשים שנמחקו.' $null) }
+    foreach ($u in $gone) {
+        $at = [DateTimeOffset]::FromUnixTimeMilliseconds([int64]$u.mod).ToLocalTime().ToString('dd/MM/yyyy')
+        [void](Add-Text @{ panel = $box } "$($u.name) · קוד $($u.pretty) · נמחק $at$(if ($u.phone) { " · $($u.phone)" })" '#EDEDF2')
+        if (@($script:users | Where-Object { -not $_.del -and $_.name -eq $u.name }).Count) {
+            [void](Add-Text @{ panel = $box } 'יש כבר משתמש פעיל בשם הזה (אולי קוד חדש). שחזור יחזיר גם את הקוד הישן.' '#F0A04B')
+        }
+        $b = Add-Btn @{ panel = $box; win = $d.win } "♻ שחזר את $($u.name)" $false { param($x, $u)
+            if (-not (Confirm 'שחזור משתמש' "לשחזר את $($u.name)? הקוד $($u.pretty) יחזור לעבוד.")) { return }
+            $id = $u.id; $nm = $u.name
+            Work { Change { param($L) $f = Find $L.users $id; $f.del = $false; $f.active = $true; $f.mod = Now-Ms }; Check-Live } "$nm שוחזר. אם הטלוויזיה שלו מבקשת קוד, מזינים את אותו קוד."
+            $x.win.Close()
+        }
+        $b.Tag.v = $u
+        $b.Margin = (New-Object Windows.Thickness(0,0,0,14))
+    }
+    [void](Add-Btn $d 'סגור' $false { param($x) Close-Dlg $x $null })
+    [void]$d.win.ShowDialog()
+}
+
 # S-166: removes a message from the shared log and clears it ("m" / "mi") from every entry that still carries it.
 function Delete-Msg($g) { Delete-Msgs @($g) }
 # S-167: the same for a list ("מחק הכול")
@@ -1408,6 +1437,7 @@ $ui.BCrash.Add_Click({ Show-Crashes })
 $ui.BLog.Add_Click({ Show-MsgLog $null })   # S-158
 $ui.BMsgLog.Add_Click({ $u = Cur; if ($u) { Show-MsgLog $u.id } })
 $ui.BRefresh.Add_Click({ Load-All })
+$ui.BDeleted.Add_Click({ if (Ready) { Show-Deleted } else { Show-Settings } })   # S-609
 $ui.BSettings.Add_Click({ Show-Settings })
 $ui.BAllDev.Add_Click({ Show-AllDevices })   # S-399
 $ui.BUpdate.Add_Click({ Say 'בודק עדכון...'; Check-SelfUpdate $false $true })   # S-165
