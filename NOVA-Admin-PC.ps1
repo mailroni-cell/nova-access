@@ -1,4 +1,8 @@
-﻿# Updated S-601 2026-12-27 (Claude Sonnet 5.6, project "NOVA"): provider load counts each subscription line once; codes sharing a line are marked.
+﻿# Updated S-607 2027-01-01 (Claude Sonnet 5.6): "update NOVA" opens a choice: optional or required (from next open / 1 day / 3 days), cancel; PcVersion 47.
+# Updated S-605 2026-12-31 (Claude Opus 5.6, project "NOVA"): the network address of the last connection is kept per device and shown also when NOVA is closed (Roni).
+# Updated S-604 2026-12-31 (Claude Opus 5.6, project "NOVA"): "last seen" and version also come from the relay's 30-day device list, not only from the last 12 h of messages.
+# Updated S-602 2026-12-27 (Claude Opus 5.6, project "NOVA"): button "searches not found" and its window removed (Roni).
+# Updated S-601 2026-12-27 (Claude Sonnet 5.6, project "NOVA"): provider load counts each subscription line once; codes sharing a line are marked.
 # Updated S-554 2026-12-14 (Claude Sonnet 5.5, thread "אין תגובה מהשרת באדמין"): the subscription check says the real reason (expired / wrong password / no answer), 4 checks at a time with one retry, the device state on its own line; PcVersion 40.
 # Updated S-553 2026-12-14 (Claude): account expiry also as a number of days or an exact date, and it can be set when creating a user; PcVersion 39.
 # Updated S-551 2026-12-13 (Claude Sonnet 5.5, thread "איך מעדכנים שם שרת בנובה"): the "שנה משתמש וסיסמה" window also edits the server of one user (empty user / password = unchanged); PcVersion 38.
@@ -48,7 +52,7 @@
 # Updated S-156 2026-10-29 (Claude Opus 5.5, thread "קרא md המשך"): "טופל" button per crash log, like the phone (crashes.json "handled").
 # Start: double-click C:\Projects\Streamer\NOVA-Admin.cmd (also makes a desktop shortcut "NOVA Admin").
 # ─────────────────────────────────────────────────────────────────────────────
-$PcVersion = 43   # S-601: one count per provider line, shared lines marked; was 42   # S-563: suggest a translation; S-562: searches that found nothing + search words; was 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
+$PcVersion = 47   # S-607: optional / required NOVA update; was 46   # S-605: network address of the last connection; was 45   # S-604: last seen / version from the relay's 30-day device list; was 44   # S-602: "searches not found" button removed; was 43   # S-601: one count per provider line, shared lines marked; was 42   # S-563: suggest a translation; S-562: searches that found nothing + search words; was 41   # S-555: 'disabled' in an unrelated error page is not a disabled subscription; was 40   # S-554: real subscription reason, separate device line; was 39   # S-553: custom expiry (days or date), also in new user; was 38   # S-551: server field in the user window; was 37   # S-550: button 'החלף שרת לכולם'; was 36   # S-543: "crash" wording only for real crashes / freezes; was 35   # S-541: silent self-update with a message after the restart; was 34   # S-499: fixed duplicate x:Name BUpdate (window did not open); copy-all-logs button moved to the top; was 32   # S-480: crash_report.txt written at start; was 30   # S-470: button '🔎 השווה sid' in the crash logs (Favourites vs World); was 28   # S-401: button '⏹ סגור את NOVA אצלו' (close command, no reopen); was 27   # S-399: "📡 כל המכשירים" = every device the relay knows, live, mapped or not; was 25 in S-398: hotfix, idleDevs / orphans initialised (window failed to open: Cannot index into a null array); was 24 in S-397: status shows the age of an old report, 'not watching' written out; was 23 in S-396: update = a card (new version number, update now / later), no silent update; was 22 in S-395: admin code = no alert / no approve-block, every device with watching / open / idle / closed / blocked + last report age; was 21 in S-394: a code with 2+ devices lists every device seen in 24 h (active / watching / idle / closed); was 20 in S-393: delete-all buttons on top of the log dialogs; devices open on a code missing from the list shown in the status line; was 19 in S-390: several devices on one code listed one per line with model, internal IP, short id and same-network note; was 18 in S-386: UTF-8 BOM restored (without it Windows PowerShell read the Hebrew as ANSI and the window never opened since v16); was 17 in S-385: screens at once per code; was 16 in S-348: IP and model on every user row; was 15 in S-336 (relay /state)
 $ErrorActionPreference = 'Stop'
 $root      = 'C:\Projects\Streamer\access'
 $keyFile   = Join-Path $root 'github.key'
@@ -212,6 +216,7 @@ function New-U($s) {
         id = [string]$s.id; name = [string]$s.name; pretty = [string]$s.pretty; d = [string]$s.d; date = [string](Prop $s 'date' '')
         active = [bool](Prop $s 'active' $true); phone = [string](Prop $s 'phone' ''); mail = [string](Prop $s 'mail' '')
         mod = [int64](Prop $s 'mod' 0); del = [bool](Prop $s 'del' $false); x = [int64](Prop $s 'x' 0); adm = [bool](Prop $s 'adm' $false); k = [int](Prop $s 'k' 0)   # S-385
+        fv = [int](Prop $s 'fv' 0); fd = [int64](Prop $s 'fd' 0)   # S-607: required update
         inv = [int64](Prop $s 'inv' 0); invVia = [string](Prop $s 'invVia' ''); inst = [int64](Prop $s 'inst' 0)   # S-155
     }
 }
@@ -241,7 +246,7 @@ function Load-Remote {
 }
 function List-Json($users, $cfg, $msgs) {
     $u = @($users | ForEach-Object { [ordered]@{ id = $_.id; name = $_.name; pretty = $_.pretty; d = $_.d; date = $_.date; active = [bool]$_.active
-        phone = $_.phone; mail = $_.mail; mod = [int64]$_.mod; del = [bool]$_.del; x = [int64]$_.x; k = [int]$_.k; adm = [bool]$_.adm; inv = [int64]$_.inv; invVia = $_.invVia; inst = [int64]$_.inst } })
+        phone = $_.phone; mail = $_.mail; mod = [int64]$_.mod; del = [bool]$_.del; x = [int64]$_.x; k = [int]$_.k; adm = [bool]$_.adm; fv = [int]$_.fv; fd = [int64]$_.fd; inv = [int64]$_.inv; invVia = $_.invVia; inst = [int64]$_.inst } })
     $m = [object[]]@(@($msgs) | Where-Object { $_ } | ForEach-Object { M-Json $_ })   # S-158: the message log rides along
     return (ConvertTo-Json -InputObject ([ordered]@{ users = $u; cfg = [ordered]@{ server = $cfg.server; link = $cfg.link; dlcode = $cfg.dlcode }; msgs = $m }) -Depth 8 -Compress)
 }
@@ -342,10 +347,13 @@ function Inst-Seen($id, $reports) {
     $i = Inst $id
     foreach ($s in $reports) {
         $p = $null; if (Has $i.d $s.dev) { $p = $i.d.($s.dev) }
-        if (-not $p -or [int64]$p.at -lt $s.at) {
+        $ip = ''; $li = ''; if ($s.info) { $ip = [string]$s.info['ip']; $li = [string]$s.info['li'] }   # S-605
+        $pip = [string](Prop $p 'ip' ''); $pli = [string](Prop $p 'li' '')
+        if (-not $p -or [int64]$p.at -lt $s.at -or ([int64]$p.at -eq $s.at -and -not $pip -and $ip)) {
+            if (-not $ip) { $ip = $pip }; if (-not $li) { $li = $pli }
             $m = $s.model; if (-not $m -and $p) { $m = $p.m }
             $v = $s.ver; if ($v -le 0 -and $p) { $v = [int]$p.ver }
-            Set-P $i.d $s.dev ([pscustomobject]@{ tv = $s.tv; m = $m; ver = $v; at = $s.at })
+            Set-P $i.d $s.dev ([pscustomobject]@{ tv = $s.tv; m = $m; ver = $v; at = $s.at; ip = $ip; li = $li })
         }
         if ([int64]$i.f -eq 0 -or $s.at -lt [int64]$i.f) { $i.f = $s.at }
         if ($s.at -gt [int64]$i.l) { $i.l = $s.at }
@@ -496,14 +504,17 @@ function Dev-Detail($d, $named) {
 $script:stateOk = $false
 function Check-State {
     $now = Now-S
-    Fetch ($RelayHost + $PresenceTopic + '/state?t=' + $now) {
+    Fetch ($RelayHost + $PresenceTopic + '/state?days=30&t=' + $now) {
         param($text)
         if ($null -eq $text) { $script:stateOk = $false; return }
         try {
             $j = $text | ConvertFrom-Json
             if ($null -eq $j.now) { $script:stateOk = $false; return }
-            $byTag = @{}; $idleTag = @{}; $allRel = @()
+            $byTag = @{}; $idleTag = @{}; $allRel = @(); $lastRep = @{}
             foreach ($r in @($j.devices)) {
+                # S-604: the last report of every device (30 days) goes into the install journey; the live lists below stay at 24 h
+                if ([int64]$r.seen -gt 0) { $tgL = [string]$r.tag; if (-not $lastRep.ContainsKey($tgL)) { $lastRep[$tgL] = New-Object System.Collections.ArrayList }; [void]$lastRep[$tgL].Add([pscustomobject]@{ dev = [string]$r.dev; tv = [bool]$r.tv; model = [string]$r.model; at = [int64]$r.seen; ver = [int]$r.ver; info = @{ ip = [string]$r.ip; li = $(if ([string]$r.info -match '(?:^|;)li=([^;]*)') { $Matches[1] } else { '' }) } }) }
+                if ([int64]$r.age -gt 86400) { continue }
                 $allRel += [pscustomobject]@{ tag = [string]$r.tag; dev = [string]$r.dev; tv = [bool]$r.tv; playing = [bool]$r.playing; online = [bool]$r.online; closed = [bool]$r.closed; model = [string]$r.model; at = [int64]$r.seen; ver = [int]$r.ver; info = [string]$r.info; ip = [string]$r.ip }   # S-399
                 if (-not $r.online) {   # S-394: not open now, kept for the "devices on this code" note
                     $di0 = @{}; foreach ($kv in ([string]$r.info).Split(';')) { $kk, $vv = $kv.Split('=', 2); if ($kk) { $di0[$kk] = $vv } }
@@ -535,6 +546,8 @@ function Check-State {
             $script:idleDevs = $idleMap
             $script:allRelay = @($allRel | Sort-Object -Property @{ Expression = { $_.playing -and $_.online }; Descending = $true }, @{ Expression = { $_.online }; Descending = $true }, @{ Expression = { $_.at }; Descending = $true })
             $script:devices = $dev; $script:stateOk = $true
+            foreach ($u in $script:users) { $tgU = Code-Tag (Normalize $u.pretty); if ($lastRep.ContainsKey($tgU)) { Inst-Seen $u.id @($lastRep[$tgU]) } }   # S-604
+            Save-Inst
         } catch { $script:stateOk = $false }
     } $null
 }
@@ -680,6 +693,7 @@ function Dev-State($u) {
     $last = [int64](Journey $u).l
     return @($Muted, ('מכשיר: NOVA סגורה' + $(if ($last -gt 0) { " · נראה לאחרונה $(When $last)" } else { ' · עוד לא נראה' })))
 }
+function Net-Addr($d, $sep) { return (@((Prop $d 'ip' ''), (Prop $d 'li' '')) | Where-Object { $_ }) -join $sep }   # S-605
 function Inst-MaxVer($i) { $m = 0; foreach ($p in $i.d.PSObject.Properties) { if ([int]$p.Value.ver -gt $m) { $m = [int]$p.Value.ver } }; return $m }
 function Install-Tag($u) {
     $i = Journey $u
@@ -762,7 +776,6 @@ function Wa-Number($p) { $d = $p -replace '\D', ''; if ($d.StartsWith('0')) { $d
           <Button x:Name="BUpdateAll" Content="⬇ עדכן את NOVA אצל כולם" Style="{StaticResource Ghost}"/>
           <Button x:Name="BLog" Content="📜 יומן הודעות" Style="{StaticResource Ghost}"/>
           <Button x:Name="BCrash" Content="יומנים" Style="{StaticResource Ghost}"/>
-          <Button x:Name="BSearchLog" Content="🔎 חיפושים שלא נמצאו" Style="{StaticResource Ghost}"/>
           <Button x:Name="BRefresh" Content="⟳ רענן" Style="{StaticResource Ghost}"/>
           <Button x:Name="BAllDev" Content="📡 כל המכשירים" Style="{StaticResource Ghost}"/>
           <Button x:Name="BUpdate" Content="⬆ בדוק עדכון" Style="{StaticResource Ghost}"/>
@@ -987,6 +1000,10 @@ function Refresh-UI {
         if ($u.active -and $script:grants[$u.id + $u.d]) { $k = Line-Key $u; $tw = @($all | Where-Object { $_.id -ne $u.id -and $_.active -and (Line-Key $_) -eq $k } | ForEach-Object { $_.name }); if ($tw.Count) { $ex += '🔗 אותו מנוי גם אצל: ' + ($tw -join ', '); $exc = $Orange } }   # S-601
         # S-348 (Roni 2026-11-08): every open device on the row itself: type, model and IP (external, then internal), no click needed
         foreach ($dv in @($script:devices[$u.id] | Where-Object { $_ })) { $ip = @(); if ($dv.info -and $dv.info['ip']) { $ip += [string]$dv.info['ip'] }; if ($dv.info -and $dv.info['li']) { $ip += [string]$dv.info['li'] }; $ex += (($(if ($dv.tv) { '📺' } else { '📱' })) + ' ' + $(if ($dv.model) { $dv.model } else { 'מכשיר' }) + $(if ($ip.Count) { ' · ' + ($ip -join ' / ') } else { '' })) }
+        if (-not @($script:devices[$u.id] | Where-Object { $_ }).Count) {   # S-605: NOVA closed: the last device and the address it connected from
+            $ld = @((Journey $u).d.PSObject.Properties | ForEach-Object { $_.Value } | Sort-Object -Property { [int64]$_.at } -Descending)[0]
+            $na = Net-Addr $ld ' / '; if ($na) { $ex += $(if ($ld.tv) { '📺' } else { '📱' }) + ' ' + $(if ($ld.m) { $ld.m } else { 'מכשיר' }) + " · כתובת אחרונה $na" }
+        }
         $lm = Last-Msg $u; $ms = $(if ($lm) { Msg-State $lm $u.id } else { @($Muted, '') })   # S-158
         $tagBg = $(if ($tg[0] -eq $Green) { '#1F3A2A' } elseif ($tg[0] -eq $Orange) { '#3A321F' } else { '#252830' })
         [pscustomobject]@{ Id = $u.id; Name = $(if ($adm) { "👑 $($u.name)" } else { $u.name }); NameFg = $(if ($adm) { $Gold } else { '#FFFFFF' })
@@ -1034,7 +1051,8 @@ function Show-Card {
     foreach ($p in @($i.d.PSObject.Properties | Sort-Object -Property { [int64]$_.Value.at } -Descending)) {
         $d = $p.Value; $v = [int]$d.ver
         $vt = if ($v -le 0) { 'גרסה ישנה (לפני 223)' } else { "גרסה $($v - 1)" + $(if ($script:novaLatest -gt 0 -and $v -lt $script:novaLatest) { ' (ישנה)' } else { ' (מעודכנת)' }) }
-        Line ("    " + $(if ($d.tv) { '📺' } else { '📱' }) + " " + $(if ($d.m) { $d.m } else { 'מכשיר' }) + " · $vt") $Muted
+        Line ("    " + $(if ($d.tv) { '📺' } else { '📱' }) + " " + $(if ($d.m) { $d.m } else { 'מכשיר' }) + " · $vt · $(When $d.at)") $Muted
+        $na = @(); if (Prop $d 'ip' '') { $na += "כתובת רשת: $($d.ip)" }; if (Prop $d 'li' '') { $na += "פנימית: $($d.li)" }; if ($na.Count) { Line ('        🌐 ' + ($na -join ' · ')) $Muted }   # S-605
     }
     if ([int64]$i.l -gt 0) { Line "🕒 נראה לאחרונה: $(When $i.l)" '#FFFFFF' }
     # S-158: the last screen message to this user: sent, shown on the screen, "סגור" pressed
@@ -1388,59 +1406,6 @@ $ui.BNew.Add_Click({ if (Ready) { New-User } else { Show-Settings } })
 $ui.BAll.Add_Click({ $t = Ask 'הודעה לכל המשתמשים' 'ההודעה תופיע על המסך של כל המשתמשים הפעילים.' '' $false $true 'שלח'; if ($t) { Send-Message (Shown-Users) $t } })
 $ui.BCrash.Add_Click({ Show-Crashes })
 $ui.BLog.Add_Click({ Show-MsgLog $null })   # S-158
-# S-562: what people searched in NOVA and did not find, and the words that teach the search
-function Search-Call($body) {
-    $url = $RelayHost + 'search/' + (H24 "words|$NovaSalt")
-    try {
-        if ($body) { $r = Invoke-WebRequest -UseBasicParsing -Method Post -Uri $url -Body $utf8.GetBytes(($body | ConvertTo-Json -Compress)) -TimeoutSec 15 }
-        else { $r = Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 15 }
-        return ($utf8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json)
-    } catch { return $null }
-}
-function Show-SearchLog {
-    $data = Search-Call $null
-    if (-not $data) { Say 'אין תשובה מהשרת. כדאי לבדוק את האינטרנט ולנסות שוב.'; return }
-    $d = New-Dialog 'חיפושים שלא נמצאו'
-    [void](Add-Text $d 'ללמד את החיפוש מילה:' $Gold)
-    $d.he = Add-Box $d 'בעברית (למשל ביין)' '' $false $false
-    $d.en = Add-Box $d 'באנגלית (למשל bein)' '' $true $false
-    [void](Add-Btn $d '+ הוסף' $true { param($x)
-        if ($x.he.Text.Trim().Length -ge 2 -and $x.en.Text.Trim().Length -ge 2 -and (Search-Call @{ op = 'add'; he = $x.he.Text; en = $x.en.Text; q = [string]$x.q })) { $x.reopen = $true; $x.win.Close() } })
-    foreach ($w in @($data.words | Where-Object { $_ })) {
-        $b = Add-Btn $d ("🗑  $($w.he)  =  $($w.en)") $false { param($x, $v) }
-        $b.Tag = @{ dlg = $d; v = @{ op = 'del'; he = [string]$w.he; en = [string]$w.en }; click = { param($x, $v) if ((Confirm 'מחיקת מילה' "למחוק את $($v.he) = $($v.en)?") -and (Search-Call $v)) { $x.reopen = $true; $x.win.Close() } } }
-    }
-    [void](Add-Text $d 'לא נמצאו (90 יום, לחיצה = מחיקה מהרשימה):' $Gold)
-    $misses = @($data.miss | Where-Object { $_ })
-    if (-not $misses.Count) { [void](Add-Text $d 'אין עדיין.' $null) }
-    $sv = New-Object Windows.Controls.ScrollViewer; $sv.MaxHeight = 260; $sv.VerticalScrollBarVisibility = 'Auto'
-    $inner = @{ panel = (New-Object Windows.Controls.StackPanel) }; $sv.Content = $inner.panel
-    [void]$d.panel.Children.Add($sv)
-    $where = @{ all = 'חיפוש כללי'; movies = 'סרטים'; series = 'סדרות'; mylist = 'הרשימה שלי'; live = 'ערוצים'; sport = 'ספורט' }
-    foreach ($m in $misses) {
-        $b = Add-Btn $inner ("$($m.q)   ·   $($where[[string]$m.s])   ·   $($m.n) פעמים") $false { param($x, $v) }
-        $b.Tag = @{ dlg = $d; v = @{ op = 'forget'; q = [string]$m.q }; click = { param($x, $v) if ((Confirm 'מחיקה' "למחוק את '$($v.q)' מהרשימה?") -and (Search-Call $v)) { $x.reopen = $true; $x.win.Close() } } }
-        # S-563: suggest a translation; a pick fills the two boxes and Roni presses add
-        $sb = Add-Btn $inner '💬 הצע תרגום' $false { param($x, $v) }
-        $sb.Tag = @{ dlg = $d; v = [string]$m.q; click = { param($x, $v)
-            $r = Search-Call @{ op = 'suggest'; q = $v }
-            if (-not $r) { [void][Windows.MessageBox]::Show('אין תשובה מהשרת, נסה שוב', 'הצע תרגום'); return }
-            $t = New-Dialog "הצעות ל: $v"
-            $opts = @($r.s | Where-Object { $_ })
-            if (-not $opts.Count) { [void](Add-Text $t 'לא מצאתי הצעה. אפשר לכתוב ידנית.' $null) }
-            foreach ($o in $opts) {
-                $ob = Add-Btn $t "$($o.he)  =  $($o.en)" $true { param($y, $z) }
-                $ob.Tag = @{ dlg = $t; v = @{ he = [string]$o.he; en = [string]$o.en; q = $v; main = $x }; click = { param($y, $z) $z.main.he.Text = $z.he; $z.main.en.Text = $z.en; $z.main.q = $z.q; $y.win.Close() } }
-            }
-            [void](Add-Btn $t 'ביטול' $false { param($y) Close-Dlg $y $null })
-            [void]$t.win.ShowDialog() } }
-    }
-    if ($misses.Count) { [void](Add-Btn $d '🗑 מחק את כל החיפושים' $false { param($x) if ((Confirm 'מחיקה' 'למחוק את כל רשימת החיפושים?') -and (Search-Call @{ op = 'clear' })) { $x.reopen = $true; $x.win.Close() } } '#F06B6B') }
-    [void](Add-Btn $d 'סגור' $false { param($x) Close-Dlg $x $null })
-    [void]$d.win.ShowDialog()
-    if ($d.reopen) { Show-SearchLog }
-}
-$ui.BSearchLog.Add_Click({ Show-SearchLog })
 $ui.BMsgLog.Add_Click({ $u = Cur; if ($u) { Show-MsgLog $u.id } })
 $ui.BRefresh.Add_Click({ Load-All })
 $ui.BSettings.Add_Click({ Show-Settings })
@@ -1469,18 +1434,50 @@ $ui.BClose.Add_Click({
     if (Ntfy-Post (Cmd-Topic (Normalize $u.pretty)) 'close') { Say "נשלח. NOVA של $($u.name) תיסגר תוך דקה (אם היא פתוחה)." } else { Say 'השליחה נכשלה. כדאי לבדוק את האינטרנט ולנסות שוב.' }
 })
 # S-498 (Roni): "update" command, one user or everyone. The TV downloads the new build; the viewer presses Install once. A NOVA from before S-498 ignores it.
-$ui.BUpdateUser.Add_Click({
-    $u = Cur; if (-not $u) { return }
-    if (-not (Confirm "לעדכן את NOVA אצל $($u.name)?" 'אם יש גרסה חדשה, הטלוויזיה תוריד אותה לבד והצופה ילחץ פעם אחת על התקן. קורה רק אם NOVA פתוחה אצלו ובגרסה שכוללת את הפקודה הזאת.')) { return }
-    if (Ntfy-Post (Cmd-Topic (Normalize $u.pretty)) 'update') { Say "נשלח. NOVA של $($u.name) תוריד את העדכון תוך דקות (אם היא פתוחה)." } else { Say 'השליחה נכשלה. כדאי לבדוק את האינטרנט ולנסות שוב.' }
-})
-$ui.BUpdateAll.Add_Click({
-    $us = @(Shown-Users | Where-Object { $_.active -and -not $_.del })
+# S-607 2027-01-01 (Claude Sonnet 5.6, Roni): send an update: optional (the viewer may say "not now") or required (NOVA stops until updated). Same as the phone.
+function Send-Optional($targets) {
+    $us = @($targets | Where-Object { $_.active -and -not $_.del })
     if (-not $us.Count) { Say 'אין משתמשים פעילים.'; return }
-    if (-not (Confirm 'לעדכן את NOVA אצל כל המשתמשים הפעילים?' 'כל טלוויזיה פתוחה תוריד את הגרסה החדשה לבד והצופה ילחץ פעם אחת על התקן. טלוויזיה על גרסה ישנה יותר לא תקבל את הפקודה ותעדכן ידנית.')) { return }
+    Say 'שולח...'; Pump
     $ok = 0; foreach ($u in $us) { if (Ntfy-Post (Cmd-Topic (Normalize $u.pretty)) 'update') { $ok++ } }
-    Say "נשלח ל-$ok מתוך $($us.Count) משתמשים."
-})
+    if ($ok -eq $us.Count) { Say "נשלח ל-$ok משתמשים. מי שפתוח אצלו NOVA יקבל הצעה לעדכן ויוכל לבחור `"לא עכשיו`"." } else { Say "נשלח ל-$ok מתוך $($us.Count). כדאי לבדוק את האינטרנט ולנסות שוב." }
+}
+function Send-Forced($targets, [int]$days, [string]$text) {
+    $ids = @($targets | Where-Object { $_.active -and -not $_.del } | ForEach-Object { $_.id })
+    if (-not $ids.Count) { Say 'אין משתמשים פעילים.'; return }
+    # read now: a newer build may have been published since Admin opened
+    try { $v = [int](Invoke-RestMethod -Uri ("https://raw.githubusercontent.com/$Repo/main/version.json?t=" + (Now-Ms)) -TimeoutSec 15).versionCode } catch { $v = 0 }
+    if ($v -le 0) { Say 'לא הצלחתי לבדוק מה הגרסה האחרונה. בדוק את האינטרנט ונסה שוב.'; return }
+    $from = (Now-S) + $days * 86400
+    $ok = "עדכון חובה לגרסה $($v - 1) נשלח ל-$($ids.Count) משתמשים. " + $(if ($days -eq 0) { 'הוא יחסום בפתיחה הבאה של NOVA.' } else { "הוא יחסום בעוד $days ימים." })
+    Work { Change { param($L) foreach ($x in $L.users) { if ($ids -contains $x.id) { $x.d = Reseal $x @{ fv = "$v"; fd = "$from"; ft = $text.Trim() }; $x.fv = $v; $x.fd = $from; $x.mod = Now-Ms } } } } $ok
+}
+function Cancel-Forced($targets) {
+    $ids = @($targets | Where-Object { $_.fv -gt 0 -and -not $_.del } | ForEach-Object { $_.id })
+    if (-not $ids.Count) { Say 'אין עדכון חובה פעיל.'; return }
+    Work { Change { param($L) foreach ($x in $L.users) { if ($ids -contains $x.id) { $x.d = Reseal $x @{ fv = ''; fd = ''; ft = '' }; $x.fv = 0; $x.fd = 0; $x.mod = Now-Ms } } } } "עדכון החובה בוטל ל-$($ids.Count) משתמשים."
+}
+function Show-Update($title, $targets) {
+    $d = New-Dialog $title
+    [void](Add-Text $d 'עדכון רשות: הצופה יראה הצעה לעדכן ויוכל לבחור "לא עכשיו". עדכון חובה: NOVA לא תעבוד עד שיעדכן (בטלוויזיות שכבר מריצות גרסה עם עדכון חובה).' $null)
+    $d.t = Add-Box $d 'משפט נוסף ללקוח בעדכון חובה (לא חובה)' '' $false $false
+    [void](Add-Btn $d 'עדכון רשות' $true { param($x) Close-Dlg $x @('opt') })
+    [void](Add-Btn $d 'עדכון חובה: בפתיחה הבאה' $false { param($x) Close-Dlg $x @('force', 0) })
+    [void](Add-Btn $d 'עדכון חובה: אחרי יום' $false { param($x) Close-Dlg $x @('force', 1) })
+    [void](Add-Btn $d 'עדכון חובה: אחרי 3 ימים' $false { param($x) Close-Dlg $x @('force', 3) })
+    $forced = @($targets | Where-Object { $_.fv -gt 0 -and -not $_.del })
+    if ($forced.Count) {
+        $waiting = @($forced | Where-Object { (Inst-MaxVer (Journey $_)) -lt $_.fv })
+        [void](Add-Text $d "עדכון חובה פעיל אצל $($forced.Count), $($waiting.Count) עדיין לא עדכנו." $null)
+        [void](Add-Btn $d 'בטל את עדכון החובה' $false { param($x) Close-Dlg $x @('cancel') })
+    }
+    [void](Add-Btn $d 'סגור' $false { param($x) Close-Dlg $x $null })
+    [void]$d.win.ShowDialog()
+    $r = $d.result; if (-not $r) { return }
+    switch ($r[0]) { 'opt' { Send-Optional $targets } 'force' { Send-Forced $targets $r[1] $d.t.Text } 'cancel' { Cancel-Forced $targets } }
+}
+$ui.BUpdateUser.Add_Click({ $u = Cur; if ($u) { Show-Update "עדכון NOVA אצל $($u.name)" @($u) } })
+$ui.BUpdateAll.Add_Click({ if (-not (Ready)) { Show-Settings; return }; Show-Update 'עדכון NOVA לכל המשתמשים הפעילים' @($script:users | Where-Object { $_.active -and -not $_.del }) })
 $ui.BRename.Add_Click({
     $u = Cur; if (-not $u) { return }
     $n = Ask "שם התצוגה של $($u.name)" 'השם שיופיע בטלוויזיה. הטלוויזיה תתעדכן לבד בתוך רבע שעה, או מיד בפתיחה הבאה. המשתמש יראה הודעה קצרה.' $u.name $false $false 'שמור'
