@@ -1,23 +1,23 @@
 {
-    "versionCode":  515,
-    "versionName":  "0.1.514",
+    "versionCode":  516,
+    "versionName":  "0.1.515",
     "url":  "https://github.com/mailroni-cell/nova-access/raw/main/NOVA.apk",
     "urls":  [
-                 "https://nova-relay.mail-roni.workers.dev/apk/c62b6a47a2ed992ed0b79660a96819eb0c8dd072",
-                 "https://cdn.jsdelivr.net/gh/mailroni-cell/nova-access@c62b6a47a2ed992ed0b79660a96819eb0c8dd072/NOVA.apk",
-                 "https://raw.githubusercontent.com/mailroni-cell/nova-access/c62b6a47a2ed992ed0b79660a96819eb0c8dd072/NOVA.apk"
+                 "https://nova-relay.mail-roni.workers.dev/apk/2a91c22418cacaecbcd98781bc9b0c70da68141d",
+                 "https://cdn.jsdelivr.net/gh/mailroni-cell/nova-access@2a91c22418cacaecbcd98781bc9b0c70da68141d/NOVA.apk",
+                 "https://raw.githubusercontent.com/mailroni-cell/nova-access/2a91c22418cacaecbcd98781bc9b0c70da68141d/NOVA.apk"
              ],
     "admin":  {
-                  "versionCode":  515,
-                  "versionName":  "1.0.514",
+                  "versionCode":  516,
+                  "versionName":  "1.0.515",
                   "urls":  [
-                               "https://cdn.jsdelivr.net/gh/mailroni-cell/nova-access@74606b9183564ef8df692be658ff68830e36de37/NOVA-Admin.apk",
-                               "https://raw.githubusercontent.com/mailroni-cell/nova-access/74606b9183564ef8df692be658ff68830e36de37/NOVA-Admin.apk"
+                               "https://cdn.jsdelivr.net/gh/mailroni-cell/nova-access@9dcee7880b6c94a59401eedd2f2cf257dd2ccf22/NOVA-Admin.apk",
+                               "https://raw.githubusercontent.com/mailroni-cell/nova-access/9dcee7880b6c94a59401eedd2f2cf257dd2ccf22/NOVA-Admin.apk"
                            ]
               },
     "adminPc":  {
                     "version":  47,
-                    "url":  "https://raw.githubusercontent.com/mailroni-cell/nova-access/74606b9183564ef8df692be658ff68830e36de37/NOVA-Admin-PC.ps1"
+                    "url":  "https://raw.githubusercontent.com/mailroni-cell/nova-access/9dcee7880b6c94a59401eedd2f2cf257dd2ccf22/NOVA-Admin-PC.ps1"
                 },
-    "adminSig":  "70373dddad27d83385a067766857c44c7e6c7ad5-40f4a3344c9ca982febaec19855c826a056a3261"
+    "adminSig":  "fa0db09d603c0677b3e9bff84f8276c9f950b2fb-40f4a3344c9ca982febaec19855c826a056a3261"
 }
